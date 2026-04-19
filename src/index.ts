@@ -9,6 +9,7 @@ export type {
   SubmitMode,
   SubmitOptions,
   SubmitResult,
+  SupportedNetwork,
   TransactionStatus,
   TransactionUpdate,
   WalletError,
@@ -19,7 +20,6 @@ export type {
   CantonWalletProvider,
   ConnectResult,
   InitConfig,
-  SupportedNetwork,
 } from './provider.js';
 
 export type {

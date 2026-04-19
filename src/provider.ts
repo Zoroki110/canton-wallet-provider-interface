@@ -6,15 +6,9 @@ import type {
   PrepareTransferPayload,
   SubmitOptions,
   SubmitResult,
+  SupportedNetwork,
   TransactionUpdate,
 } from './types.js';
-
-/**
- * Networks a Canton wallet may support. A provider advertises its
- * supported set via {@link CantonWalletProvider.supportedNetworks} and
- * accepts one of these values in {@link InitConfig.network}.
- */
-export type SupportedNetwork = 'mainnet' | 'devnet' | 'testnet';
 
 /**
  * Initialization config passed to {@link CantonWalletProvider.init}.

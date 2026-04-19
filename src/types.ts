@@ -177,14 +177,22 @@ export interface Contract {
 }
 
 /**
+ * Networks a Canton wallet may support. Shared between
+ * {@link InitConfig.network}, `CantonWalletProvider.supportedNetworks`,
+ * and {@link AccountInfo.network} so the canonical-shape rule holds
+ * end-to-end.
+ */
+export type SupportedNetwork = 'mainnet' | 'devnet' | 'testnet';
+
+/**
  * Basic account info, for sanity checks and display.
  *
  * `network` is the network the provider was initialized against;
- * `walletName` matches {@link CantonWalletProvider.walletName}.
+ * `walletName` matches `CantonWalletProvider.walletName`.
  */
 export interface AccountInfo {
   readonly partyId: string;
-  readonly network: string;
+  readonly network: SupportedNetwork;
   readonly walletName: string;
 }
 

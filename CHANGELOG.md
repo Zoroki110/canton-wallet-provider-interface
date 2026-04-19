@@ -23,13 +23,13 @@ Core data types (`src/types.ts`):
 - `TransactionStatus` — `'PENDING' | 'COMMITTED' | 'FAILED'`.
 - `TransactionUpdate` — asynchronous update emitted via `onTransactionUpdate`.
 - `Contract` — an active contract returned by `getActiveContracts`.
-- `AccountInfo` — basic account info for display and sanity checks.
+- `AccountInfo` — basic account info for display and sanity checks. `network` is typed as `SupportedNetwork` (not loose `string`) so the canonical-shape rule holds end-to-end.
 - `WalletErrorCode` — string-literal union of typed error codes.
 - `WalletError` — canonical error contract.
+- `SupportedNetwork` — `'mainnet' | 'devnet' | 'testnet'`. Lives in `types.ts` so both `InitConfig.network` and `AccountInfo.network` can reference the same literal union.
 
 Provider interface (`src/provider.ts`):
 
-- `SupportedNetwork` — `'mainnet' | 'devnet' | 'testnet'`.
 - `InitConfig` — argument to `init`.
 - `ConnectResult` — return value of `connect`.
 - `CantonWalletProvider` — the main interface every wallet implements.
