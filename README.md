@@ -1,4 +1,4 @@
-# @canton-wallet/provider-interface
+# @zoffwallet/provider-interface
 
 The canonical TypeScript interface that any Canton Network wallet implements so any dApp can target a single contract instead of N wallet-specific SDKs.
 
@@ -19,7 +19,7 @@ This package was born from the Zoff ↔ Helvetswap alignment work in April 2026.
 
 Both problems are symptoms of the same underlying cause: there is no stable, wallet-neutral contract for Canton. Every wallet invents its own surface; every dApp couples to the one it integrated first.
 
-`@canton-wallet/provider-interface` is that stable contract. It is intentionally minimal, intentionally strict (one canonical shape per input and output, camelCase only, typed error codes), and intentionally decoupled from any specific wallet's implementation details.
+`@zoffwallet/provider-interface` is that stable contract. It is intentionally minimal, intentionally strict (one canonical shape per input and output, camelCase only, typed error codes), and intentionally decoupled from any specific wallet's implementation details.
 
 ## Who implements it
 
@@ -39,7 +39,7 @@ Discover all installed Canton wallets via EIP-6963-style events:
 import type {
   CantonWalletProvider,
   CantonWalletAnnounceEvent,
-} from '@canton-wallet/provider-interface';
+} from '@zoffwallet/provider-interface';
 
 const providers = new Map<string, { info; provider: CantonWalletProvider }>();
 
@@ -56,7 +56,7 @@ window.dispatchEvent(new Event('canton:requestProvider'));
 The canonical flow for any transfer-based interaction — plain sends, DEX swaps via `TransferInstructionV2` + backend consume, liquidity operations, etc. — is `prepareTransfer` followed by `submitAndWaitForTransaction`.
 
 ```ts
-import type { CantonWalletProvider } from '@canton-wallet/provider-interface';
+import type { CantonWalletProvider } from '@zoffwallet/provider-interface';
 
 async function swap(provider: CantonWalletProvider) {
   await provider.init({ appName: 'Helvetswap', network: 'devnet' });

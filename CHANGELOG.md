@@ -1,8 +1,29 @@
 # Changelog
 
-All notable changes to `@canton-wallet/provider-interface` are documented in this file.
+All notable changes to `@zoffwallet/provider-interface` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this package follows [semver](https://semver.org/).
+
+## 0.1.2 — 2026-04-20 — Package rename to `@zoffwallet/provider-interface`
+
+Renamed the npm package from `@canton-wallet/provider-interface` to `@zoffwallet/provider-interface`. No behavioral or type-surface change — consumers update imports, nothing else.
+
+### Changed
+
+- `package.json` `name`: `@canton-wallet/provider-interface` → `@zoffwallet/provider-interface`.
+- README + this CHANGELOG: all references updated.
+
+### Migration
+
+```ts
+// before (0.1.0 / 0.1.1)
+import type { CantonWalletProvider } from '@canton-wallet/provider-interface';
+
+// after (0.1.2)
+import type { CantonWalletProvider } from '@zoffwallet/provider-interface';
+```
+
+The `CantonWalletProvider` interface name and all exported types are unchanged — only the package name under which they are shipped. `0.1.1` was never published to NPM, so no production consumer is affected. The GitHub repo keeps its neutral-descriptive name (`flippzer/canton-wallet-provider-interface`) to signal the interface is implementable by any wallet — only the npm scope reflects the primary maintainer.
 
 ## 0.1.1 — 2026-04-20 — Post-review polish
 

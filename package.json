@@ -1,6 +1,6 @@
 {
-  "name": "@canton-wallet/provider-interface",
-  "version": "0.1.1",
+  "name": "@zoffwallet/provider-interface",
+  "version": "0.1.2",
   "description": "Canonical TypeScript interface for Canton Network wallet providers. Zero runtime dependencies. Any wallet implements it; any dApp targets it.",
   "license": "MIT",
   "type": "module",
