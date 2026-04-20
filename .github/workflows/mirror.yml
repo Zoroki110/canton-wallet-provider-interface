@@ -4,8 +4,10 @@ name: Mirror to Zoroki110
 # https://github.com/Zoroki110/canton-wallet-provider-interface
 # on every release tag (v*) and on manual dispatch.
 #
-# Auth: repository secret MIRROR_TOKEN — a fine-grained PAT with
-# Contents: Read and write on the mirror repo.
+# Auth: repository secret MIRROR_SSH_KEY — private key of a deploy key
+# with write access on the mirror repo. The matching public key is
+# registered as a deploy key (Settings -> Deploy keys) on the mirror,
+# "Allow write access" checked.
 
 on:
   push:
@@ -25,16 +27,28 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Push main and tags to mirror
+      - name: Configure SSH for deploy key
         env:
-          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          MIRROR_SSH_KEY: ${{ secrets.MIRROR_SSH_KEY }}
         run: |
           set -e
-          if [ -z "${MIRROR_TOKEN}" ]; then
-            echo "::error::MIRROR_TOKEN secret is not configured. Add a fine-grained PAT with Contents: Read and write on Zoroki110/canton-wallet-provider-interface as repository secret MIRROR_TOKEN."
+          if [ -z "${MIRROR_SSH_KEY}" ]; then
+            echo "::error::MIRROR_SSH_KEY secret is not configured. Add the private half of the deploy key registered on Zoroki110/canton-wallet-provider-interface as repository secret MIRROR_SSH_KEY."
             exit 1
           fi
-          git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/Zoroki110/canton-wallet-provider-interface.git"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${MIRROR_SSH_KEY}" > ~/.ssh/mirror_key
+          chmod 600 ~/.ssh/mirror_key
+          # Pin github.com host key to avoid MITM prompt + Strict=yes
+          ssh-keyscan -t ed25519,rsa github.com >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Push main and tags to mirror
+        env:
+          GIT_SSH_COMMAND: "ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+        run: |
+          set -e
+          git remote add mirror git@github.com:Zoroki110/canton-wallet-provider-interface.git
           git fetch --prune --tags --force
           git push mirror main --force
           git push mirror --tags --force
