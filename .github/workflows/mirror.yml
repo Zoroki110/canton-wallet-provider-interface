@@ -1,0 +1,41 @@
+name: Mirror to Zoroki110
+
+# Pushes main + tags to the read-only mirror at
+# https://github.com/Zoroki110/canton-wallet-provider-interface
+# on every release tag (v*) and on manual dispatch.
+#
+# Auth: repository secret MIRROR_TOKEN — a fine-grained PAT with
+# Contents: Read and write on the mirror repo.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout with full history and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push main and tags to mirror
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          set -e
+          if [ -z "${MIRROR_TOKEN}" ]; then
+            echo "::error::MIRROR_TOKEN secret is not configured. Add a fine-grained PAT with Contents: Read and write on Zoroki110/canton-wallet-provider-interface as repository secret MIRROR_TOKEN."
+            exit 1
+          fi
+          git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/Zoroki110/canton-wallet-provider-interface.git"
+          git fetch --prune --tags --force
+          git push mirror main --force
+          git push mirror --tags --force
+          echo "Mirror synced: main + all v* tags pushed to Zoroki110/canton-wallet-provider-interface"
