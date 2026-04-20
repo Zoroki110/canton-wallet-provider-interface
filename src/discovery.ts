@@ -25,18 +25,24 @@ import type { CantonWalletProvider } from './provider.js';
 
 /**
  * Metadata describing a wallet. Surfaced in dApp UI (connect modals etc).
- *
- * - `name` — display name, human-readable.
- * - `icon` — data URI or https URL; SHOULD be a square image.
- * - `uuid` — identifies a single announcement. A wallet MAY re-announce
- *   with a new uuid on reload.
- * - `rdns` — reverse-DNS wallet identifier (e.g. `app.zoff`). Stable
- *   across announcements and across versions of the same wallet.
  */
 export interface CantonWalletInfo {
+  /** Display name, human-readable. */
   readonly name: string;
+  /**
+   * Data URI or https URL; SHOULD be a square image with minimum
+   * resolution 96×96 (192×192 recommended for retina rendering).
+   */
   readonly icon: string;
+  /**
+   * Identifies a single announcement. A wallet MAY re-announce with a
+   * new uuid on reload.
+   */
   readonly uuid: string;
+  /**
+   * Reverse-DNS wallet identifier (e.g. `app.zoff`). Stable across
+   * announcements and across versions of the same wallet.
+   */
   readonly rdns: string;
 }
 

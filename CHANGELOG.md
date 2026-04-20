@@ -4,6 +4,27 @@ All notable changes to `@canton-wallet/provider-interface` are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this package follows [semver](https://semver.org/).
 
+## 0.1.1 — 2026-04-20 — Post-review polish
+
+Documentation tightening and one small type addition, all from Toiki's PR #23 review. No breaking changes to the 0.1.0 surface.
+
+### Added
+
+- `AccountInfo.participantId?: string` — optional field for multi-participant topologies. Wallets without multi-participant awareness remain conformant by omitting the field.
+
+### Changed
+
+- JSDoc on `SubmitOptions.commands`: empty arrays MUST throw `WalletError { code: 'INVALID_COMMAND' }`.
+- JSDoc on `submitAndWaitForTransaction`: `opts.mode` is ignored; behavior is always `WAIT`. Implementations MUST NOT short-circuit. A future major may narrow the parameter type to exclude `mode`.
+- JSDoc on `InitConfig.options`: added explicit warning that future versions may remove or restrict the field.
+- JSDoc on `CantonWalletInfo.icon`: specified minimum resolution 96×96 (192×192 recommended for retina).
+- README: added `Consumer notes` section documenting `exactOptionalPropertyTypes` behavior.
+
+### Deferred (open issues, not in this release)
+
+- `Contract.contractKey?` / `Contract.createdAt?` — gated on concrete consumer need (see [#4](https://github.com/flippzer/canton-wallet-provider-interface/issues/4)).
+- `getTransactionStatus(submissionId)` method for orphaned-submission recovery — targeted for 0.2.0 (see [#8](https://github.com/flippzer/canton-wallet-provider-interface/issues/8)).
+
 ## 0.1.0 — 2026-04-19 — Initial draft
 
 First publishable draft of the Canton wallet provider interface. Types-only package, zero runtime dependencies.

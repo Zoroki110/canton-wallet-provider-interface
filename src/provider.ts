@@ -15,13 +15,18 @@ import type {
  *
  * `appName` is surfaced in the wallet UI only. It has no other semantic
  * meaning: wallets MUST NOT gate capabilities, fees, or permissions on
- * this value. `options` is a provider-specific escape hatch for
- * non-standard configuration; dApps that rely on it are coupling
- * themselves to a specific wallet implementation.
+ * this value.
  */
 export interface InitConfig {
   readonly appName: string;
   readonly network: SupportedNetwork;
+  /**
+   * Provider-specific escape hatch for non-standard configuration.
+   *
+   * **Warning:** future versions may remove or restrict this field. dApps
+   * that rely on it are coupling themselves to a specific wallet
+   * implementation and accept the associated breakage risk.
+   */
   readonly options?: Readonly<Record<string, unknown>>;
 }
 
@@ -143,8 +148,19 @@ export interface CantonWalletProvider {
   // --- Submission --------------------------------------------------------
 
   /**
-   * Submit a transaction and resolve only after it commits on the
-   * synchronizer. Prompts the user for signature.
+   * Submit a set of commands and resolve only once the resulting transaction
+   * has been sequenced and observed on the ledger. Prompts the user for
+   * signature.
+   *
+   * Note: `opts.mode` is ignored on this method. Behavior is always
+   * equivalent to `SubmitMode.WAIT` regardless of what the caller passes.
+   * Implementations MUST NOT short-circuit to a submit-and-return semantic
+   * here. Callers that want fire-and-forget semantics should use
+   * {@link CantonWalletProvider.submitTransaction} instead.
+   *
+   * A future major may narrow the parameter type to exclude `mode`; until
+   * then the field is accepted for shape-compatibility with `SubmitOptions`
+   * and silently ignored.
    *
    * Throws `USER_REJECTED`, `RATE_LIMITED` (with `details.retryAfterMs`
    * when known), `TIMEOUT`, or `VALIDATOR_ERROR`.

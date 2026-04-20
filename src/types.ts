@@ -115,6 +115,10 @@ export type SubmitMode = 'WAIT' | 'ASYNC';
  * that `prepareTransfer` does not produce.
  */
 export interface SubmitOptions {
+  /**
+   * An empty commands array MUST cause the implementation to throw
+   * `WalletError { code: 'INVALID_COMMAND' }`.
+   */
   readonly commands: readonly Command[];
   readonly actAs: string | readonly string[];
   readonly readAs?: string | readonly string[];
@@ -189,11 +193,18 @@ export type SupportedNetwork = 'mainnet' | 'devnet' | 'testnet';
  *
  * `network` is the network the provider was initialized against;
  * `walletName` matches `CantonWalletProvider.walletName`.
+ *
+ * `participantId` is optional. A wallet that has no multi-participant
+ * awareness (single-participant deployment, or simply no surfaced notion
+ * of participantId) is conformant when omitting the field entirely. Per
+ * this package's `exactOptionalPropertyTypes` setting, conformant omission
+ * means leaving the key out — not passing `participantId: undefined`.
  */
 export interface AccountInfo {
   readonly partyId: string;
   readonly network: SupportedNetwork;
   readonly walletName: string;
+  readonly participantId?: string;
 }
 
 /**

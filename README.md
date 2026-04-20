@@ -95,6 +95,12 @@ async function swap(provider: CantonWalletProvider) {
 
 Every error is a typed `WalletError { code, message, details? }` — `code` is a string-literal union, so `switch (err.code)` is exhaustive and string-matching on `message` is never needed.
 
+## Consumer notes
+
+### `exactOptionalPropertyTypes`
+
+This package ships with `exactOptionalPropertyTypes` enabled. To omit an optional field, leave it out entirely — don't pass `undefined` explicitly. `{ memo: undefined }` is a type error; `{}` is not.
+
 ## Versioning policy
 
 This package follows [semver](https://semver.org/):
